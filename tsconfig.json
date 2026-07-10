@@ -1,5 +1,12 @@
 {
   // 根配置：通过 references 分别检查前端源码与 Vite 配置
+  // baseUrl/paths 供 shadcn-vue CLI 解析 @ 别名（add 组件时需要）
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },
