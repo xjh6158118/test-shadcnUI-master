@@ -1,0 +1,32 @@
+---
+description: 本项目中后台开发约定（路由、菜单布局、API 层、模块扩展）
+globs: src/**/*
+alwaysApply: false
+---
+
+# 中后台系统开发
+
+## 技术栈
+
+Vue 3 + Vite + pnpm + shadcn-vue（reka-mira / mauve）+ hugeicons
+
+## 目录
+
+- `api/` 页面只调 API，不直接读 mock
+- `config/menu.ts` 菜单树（一级 module → 二级 subgroup → 三级 item）
+- `stores/settings.ts` 菜单布局模式 sidebar / top / mixed
+- `components/ui/` CLI 生成，勿手改
+
+## 菜单布局
+
+- `sidebar`：全左侧
+- `top`：全顶部下拉
+- `mixed`：顶栏一级 Tab + 下方静态 aside 二/三级（不用 fixed Sidebar）
+
+## 扩展模块
+
+types → mock → api → menu → router → views，复制用户管理页改字段。
+
+## 代码要求
+
+新建代码加中文注释；参数用完整语义命名；新页面 UI 与现有风格统一。

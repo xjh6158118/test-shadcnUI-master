@@ -1,0 +1,34 @@
+---
+description: shadcn-vue 组件组合与结构规范
+globs: src/**/*.vue
+alwaysApply: false
+---
+
+# Component Composition
+
+## Group 包裹 Item
+
+`SelectItem` → `SelectGroup`，`DropdownMenuItem` → `DropdownMenuGroup`，依此类推。
+
+## 场景选型
+
+- 提示 → `Alert`
+- 空状态 → `Empty`
+- Toast → `vue-sonner` 的 `toast()`
+- 确认删除 → `AlertDialog`
+- 侧滑面板 → `Sheet`
+
+## 必须有 Title
+
+`Dialog` / `Sheet` / `Drawer` 必须包含 Title（可 `sr-only`）。
+
+## Card 结构
+
+用 `CardHeader` / `CardTitle` / `CardContent` / `CardFooter`，不要全塞 CardContent。
+
+## 其他
+
+- `TabsTrigger` 必须在 `TabsList` 内
+- `Avatar` 必须有 `AvatarFallback`
+- 分隔用 `Separator`，加载用 `Skeleton`，标签用 `Badge`
+- Button 无 `isLoading`，用 `Spinner` + `disabled`

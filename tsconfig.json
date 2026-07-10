@@ -1,0 +1,8 @@
+{
+  // 根配置：通过 references 分别检查前端源码与 Vite 配置
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

@@ -1,0 +1,22 @@
+---
+description: shadcn-vue 图标使用规范（本项目用 hugeicons）
+globs: src/**/*.vue
+alwaysApply: false
+---
+
+# Icons
+
+本项目 `iconLibrary` 为 **hugeicons**，用 `@hugeicons/vue` + `@hugeicons/core-free-icons`。
+组件内部 lucide 引用是 shadcn 自带，业务图标用 hugeicons。
+
+## Button 内图标
+
+用 `data-icon="inline-start"` 或 `data-icon="inline-end"`，不要 `mr-2 size-4`。
+
+## 不要给图标加尺寸 class
+
+Button、DropdownMenuItem、Sidebar 等内部图标由组件 CSS 控制尺寸。
+
+## 传组件对象
+
+`:icon="UserIcon"` 传组件引用，不要用字符串 key 查表。

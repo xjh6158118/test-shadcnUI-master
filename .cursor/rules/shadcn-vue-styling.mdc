@@ -1,0 +1,36 @@
+---
+description: shadcn-vue 样式与 Tailwind 规范（语义色、gap、cn 等）
+globs: src/**/*.vue
+alwaysApply: false
+---
+
+# Styling & Customization
+
+主题变量在 `src/assets/index.css`，详见 skill 内 `customization.md`。
+
+## Semantic colors
+
+**Incorrect:** `bg-blue-500 text-white`
+**Correct:** `bg-primary text-primary-foreground`
+
+状态色用 `Badge` 或 `text-destructive`，不用 `text-emerald-600` 等原始色。
+
+## Built-in variants first
+
+用 `variant="outline"`，不要手写边框背景覆盖 Button 默认样式。
+
+## class 只用于布局
+
+改颜色用 variant / 语义 token / CSS 变量，不要用 class 覆盖组件配色。
+
+## 间距与尺寸
+
+- 用 `flex gap-*`，不用 `space-x-*` / `space-y-*`
+- 等宽高用 `size-*`，不用 `w-* h-*`
+- 截断用 `truncate` 简写
+
+## 其他
+
+- 不用手动 `dark:` 颜色，用语义 token
+- 条件 class 用 `cn()` from `@/lib/utils`
+- Dialog/Sheet 等浮层不要手动加 z-index

@@ -1,0 +1,32 @@
+---
+description: shadcn-vue 表单与输入组件规范
+globs: src/**/*.vue
+alwaysApply: false
+---
+
+# Forms & Inputs
+
+## FieldGroup + Field
+
+表单必须用 `FieldGroup` + `Field`，不要用 `div` + `space-y-*`。
+
+## InputGroup
+
+`InputGroup` 内用 `InputGroupInput` / `InputGroupTextarea`，不要裸 `Input`。
+
+## 按钮在输入框内
+
+用 `InputGroup` + `InputGroupAddon`，不要 absolute 定位 Button。
+
+## 2–7 个选项
+
+用 `ToggleGroup` + `ToggleGroupItem`，不要循环 Button 手搓选中态。
+
+## 分组
+
+相关 checkbox/radio 用 `FieldSet` + `FieldLegend`。
+
+## 校验与禁用
+
+- 校验：`data-invalid` 在 Field，`aria-invalid` 在控件
+- 禁用：`data-disabled` 在 Field，`disabled` 在控件
