@@ -79,15 +79,28 @@ const router = createRouter({
   ],
 })
 
-// 路由守卫：未登录跳登录页，已登录访问登录页跳工作台
+/**
+ * 全局路由守卫
+ *
+ * 流程：
+ * 1. ensureValidSession → token 过期则强制登出
+ * 2. 需鉴权但未登录 → 跳转登录页，携带 redirect 回跳地址
+ * 3. 已登录访问登录页 → 跳转工作台
+ */
 router.beforeEach((to) => {
   const authStore = useAuthStore()
+
+  /* ---- 校验 token 是否过期，过期则清除登录态 ---- */
+  authStore.ensureValidSession()
+
   const requiresAuth = to.matched.some(record => record.meta.requiresAuth !== false)
 
+  /* ---- 未登录访问受保护路由 → 登录页 ---- */
   if (requiresAuth && !authStore.isLoggedIn) {
     return { name: 'Login', query: { redirect: to.fullPath } }
   }
 
+  /* ---- 已登录访问登录页 → 工作台 ---- */
   if (to.name === 'Login' && authStore.isLoggedIn) {
     return { name: 'Dashboard' }
   }
